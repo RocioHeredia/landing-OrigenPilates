@@ -1,0 +1,78 @@
+---
+const horarios = [
+  { dia: 'Lunes a Viernes', turno: 'Mañana',  rango: '8:00 – 12:00' },
+  { dia: 'Lunes a Viernes', turno: 'Tarde',   rango: '17:00 – 21:00' },
+];
+---
+
+<section
+  id="horarios"
+  class="section-gap"
+  style="background: var(--color-surface); padding-top: 5rem; padding-bottom: 4rem; scroll-margin-top: 6rem;"
+  aria-labelledby="horarios-titulo"
+>
+  <div class="container-xl">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+
+      <!-- Texto + horarios -->
+      <div class="fade-in">
+        <p style="font-size:0.75rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--color-primary); margin-bottom:1.5rem;">Horarios & Ubicación</p>
+        <h2
+          id="horarios-titulo"
+          class="heading-lg mb-10"
+          style="color: var(--color-on-surface);"
+        >
+          Encontranos en Mendoza
+        </h2>
+
+        <div class="space-y-6 mb-16" style="margin-top:2.5rem;">
+          {horarios.map(h => (
+            <div class="flex items-baseline justify-between">
+              <p class="text-xs font-bold tracking-widest uppercase" style="color: var(--color-on-surface-muted);">
+                {h.dia} · {h.turno}
+              </p>
+              <p class="text-xl font-bold" style="color: var(--color-on-surface); font-family: 'Manrope', sans-serif;">
+                {h.rango}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p class="text-sm mb-8" style="color: var(--color-on-surface-muted); margin-top: 2.5rem;">
+          Los cupos son limitados. Consultá disponibilidad antes de reservar tu lugar.
+        </p>
+              <a
+        style="margin-top:1.5rem;"
+        href="https://wa.me/5492615438782?text=Hola!%20Quisiera%20consultar%20disponibilidad%20de%20clases%20en%20Origen%20Pilates."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        Consultar disponibilidad por WhatsApp
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      </div>
+
+      <!-- Mapa -->
+      <div class="fade-in space-y-5">
+        <div class="rounded-2xl overflow-hidden shadow-xl" style="height: 280px;">
+          <iframe
+            src="https://maps.google.com/maps?cid=6999274120038475435&output=embed&hl=es"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen={true}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación de Origen Pilates en Mendoza"
+            aria-label="Mapa de Google con la ubicación de Origen Pilates en Mendoza"
+          ></iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

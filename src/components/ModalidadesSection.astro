@@ -1,0 +1,174 @@
+---
+import { modalidades, comboPrice, clasePrueba, matricula } from '../data/modalidades';
+---
+
+<section
+  id="modalidades"
+  class="section-gap"
+  style="background: #eef4eb; padding-top: 5rem; padding-bottom: 4rem; scroll-margin-top: 6rem;"
+  aria-labelledby="modalidades-titulo"
+>
+  <div class="container-xl">
+
+    <!-- Header -->
+    <div class="fade-in" style="text-align:center; margin-bottom:4rem;">
+      <p style="font-size:0.75rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--color-primary); margin-bottom:1.5rem;">
+        Clases
+      </p>
+      <h2 id="modalidades-titulo" class="heading-lg mb-5" style="color: var(--color-on-surface);">
+        Encontrá tu modalidad
+      </h2>
+      <p class="body-lg" style="color: #000; text-align:center; max-width:38ch; margin-left:auto; margin-right:auto; margin-top:1rem;">
+        Tres formas de entrenar con el método clásico. Elegí la que mejor se adapta a vos,
+        a tus objetivos y a tu cuerpo.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10" style="margin-top:2.5rem;">
+      {modalidades.map((mod) => (
+        <article class="card fade-in flex flex-col" style="border-radius:0.5rem;" aria-labelledby={`mod-${mod.id}`}>
+
+          <!-- Cabecera -->
+          <div style="padding: 3.5rem 3.5rem 2rem;">
+            <span
+              class="text-xs font-bold tracking-widest uppercase py-1 px-3 rounded-full"
+              style="background: var(--color-surface-alt); color: var(--color-primary); display:inline-block; margin-bottom:1.25rem;"
+            >
+              {mod.capacidad}
+            </span>
+            <h3 id={`mod-${mod.id}`} class="heading-md mb-6" style="color: var(--color-on-surface);">
+              {mod.nombre}
+            </h3>
+            <p class="text-sm leading-relaxed" style="color: var(--color-on-surface-muted);">
+              {mod.descripcion}
+            </p>
+          </div>
+
+          <!-- Detalle + ideal -->
+          <div class="flex-1" style="padding: 0 3.5rem 2.5rem;">
+            <p class="text-sm leading-relaxed" style="color: var(--color-on-surface-muted); margin-bottom:3rem;">
+              {mod.detalle}
+            </p>
+            <p class="text-xs font-bold tracking-widest uppercase mb-2" style="color: var(--color-primary);">
+              Ideal para
+            </p>
+            <p class="text-sm" style="color: var(--color-on-surface-muted);">{mod.ideal}</p>
+          </div>
+
+          <!-- Botón Ver precios -->
+          <div style="padding: 0 3.5rem 3.5rem;">
+            <a
+              href="#precios"
+              class="btn-outline"
+              style="display:flex; align-items:center; justify-content:center; width:100%;"
+            >
+              Ver precios
+            </a>
+          </div>
+
+        </article>
+      ))}
+    </div>
+
+    <!-- Sección de precios -->
+    <div id="precios" class="fade-in" style="margin-top:6rem;">
+      <p style="font-size:0.75rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--color-primary); margin-bottom:1.5rem; text-align:center;">
+        Precios
+      </p>
+      <h3 class="heading-lg" style="color: var(--color-on-surface); text-align:center; margin-bottom:3.5rem;">
+        Valores Mayo · Junio 2026
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start" style="margin-bottom:4rem;">
+        {modalidades.map((mod) => (
+          <div class="fade-in rounded-xl" style="background:#ede9f8; border-radius:0.5rem; padding:2.5rem 2.5rem 2rem;">
+            <span
+              class="text-xs font-bold tracking-widest uppercase py-1 px-3 rounded-full"
+              style="background:rgba(124,92,191,0.12); color:#7c5cbf; display:inline-block; margin-bottom:1rem;"
+            >
+              {mod.capacidad}
+            </span>
+            <h4 class="heading-md mb-6" style="color: var(--color-on-surface);">{mod.nombre}</h4>
+            {mod.precios.map(p => (
+              <div class="price-row">
+                <span style="color: var(--color-on-surface-muted);">{p.label}</span>
+                <span class="price-amount" style="color:#7c5cbf;">{p.valor}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <!-- Extras -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 fade-in" style="margin-top:3rem;">
+        <div
+          class="flex items-center justify-between gap-4 rounded-xl"
+          style="background: #ede9f8; padding: 1.75rem 2rem; border-radius:0.5rem;"
+        >
+          <div>
+            <p class="text-xs font-bold tracking-widest uppercase mb-1" style="color: #7c5cbf;">
+              Combo especial
+            </p>
+            <p class="text-sm font-medium" style="color: var(--color-on-surface);">
+              {comboPrice.label}
+            </p>
+          </div>
+          <span class="text-lg font-bold flex-shrink-0" style="color: #7c5cbf; font-family: 'Manrope', sans-serif;">
+            {comboPrice.valor}
+          </span>
+        </div>
+
+        <div
+          class="flex items-center justify-between gap-4 rounded-xl"
+          style="background: #ede9f8; padding: 1.75rem 2rem; border-radius:0.5rem;"
+        >
+          <div>
+            <p class="text-xs font-bold tracking-widest uppercase mb-1" style="color: #7c5cbf;">
+              Primeros pasos
+            </p>
+            <p class="text-sm font-medium" style="color: var(--color-on-surface);">
+              {clasePrueba.label}
+            </p>
+          </div>
+          <span class="text-lg font-bold flex-shrink-0" style="color: #7c5cbf; font-family: 'Manrope', sans-serif;">
+            {clasePrueba.valor}
+          </span>
+        </div>
+
+        <div
+          class="flex items-center gap-4 rounded-xl"
+          style="background: #ede9f8; padding: 1.75rem 2rem; border-radius:0.5rem;"
+        >
+          <div>
+            <p class="text-xs font-bold tracking-widest uppercase mb-1" style="color: #7c5cbf;">
+              Matrícula anual
+            </p>
+            <p class="text-sm font-medium" style="color: var(--color-on-surface);">
+              {matricula.valor}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center fade-in" style="margin-top:5rem;">
+      <p class="body-lg" style="color: #000; margin-bottom: 2.5rem;">
+        Los cupos son limitados. Consultá disponibilidad antes de reservar.
+      </p>
+      <a
+        href="https://wa.me/5492615438782?text=Hola!%20Quisiera%20consultar%20disponibilidad%20de%20clases%20en%20Origen%20Pilates."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        Consultar disponibilidad por WhatsApp
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>

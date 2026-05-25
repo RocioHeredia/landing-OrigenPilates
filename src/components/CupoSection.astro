@@ -1,0 +1,189 @@
+---
+---
+
+<section
+  id="cupo"
+  class="section-gap"
+  style="background: #eef4eb; padding-top: 5rem; padding-bottom: 4rem; scroll-margin-top: 6rem;"
+  aria-labelledby="contacto-titulo"
+>
+  <div class="container-xl">
+
+    <div class="cupo-grid">
+
+      <!-- Texto izquierda -->
+      <div class="fade-in cupo-texto">
+        <p style="font-size:0.75rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--color-primary); margin-bottom:1.5rem;">
+          Cupo
+        </p>
+        <h2
+          id="contacto-titulo"
+          class="heading-lg mb-5"
+          style="color: var(--color-on-surface); line-height: 1.5;"
+        >
+          Cada proceso es único<br /> ¿Querés empezar el tuyo?<br />Hablemos.
+        </h2>
+        <p class="body-lg" style="color: #000; margin-top: 1rem;">
+          Completá el formulario y te respondemos a la brevedad.
+        </p>
+      </div>
+
+      <!-- Formulario derecha -->
+      <div class="fade-in">
+      <form
+        id="contact-form"
+        style="background: var(--color-white); border: 1px solid var(--color-surface-high); border-radius:1rem; padding:2rem; height:100%;"
+        novalidate
+      >
+
+        <div class="nombre-email-grid" style="margin-bottom:1.5rem;">
+          <div class="md:col-span-1">
+            <label for="nombre" class="block text-sm font-semibold" style="color: var(--color-on-surface); margin-bottom:0.5rem;">
+              Nombre
+            </label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Tu nombre completo"
+              required
+              class="form-input"
+              autocomplete="name"
+            />
+          </div>
+
+          <div>
+            <label for="telefono" class="block text-sm font-semibold" style="color: var(--color-on-surface); margin-bottom:0.5rem;">
+              Teléfono
+            </label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              placeholder="Ej: 261 123-4567"
+              required
+              class="form-input"
+              autocomplete="tel"
+            />
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.5rem;">
+          <label for="modalidad" class="block text-sm font-semibold" style="color: var(--color-on-surface); margin-bottom:0.5rem;">
+            ¿Qué modalidad te interesa?
+          </label>
+          <select
+            id="modalidad"
+            name="modalidad"
+            class="form-input"
+          >
+            <option value="">Seleccioná una opción</option>
+            <option value="wall-unit">Wall Unit (hasta 4 personas)</option>
+            <option value="pilates-studio">Pilates Studio (2 personas)</option>
+            <option value="personalizada">Clase personalizada (1 persona)</option>
+            <option value="prueba">Clase de prueba y evaluación inicial</option>
+            <option value="no-se">Todavía no sé, quiero más info</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:2.5rem;">
+          <label for="mensaje" class="block text-sm font-semibold" style="color: var(--color-on-surface); margin-bottom:0.5rem;">
+            Mensaje
+          </label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="4"
+            placeholder="Contanos qué buscás, tus objetivos o cualquier consulta..."
+            required
+            class="form-input resize-none"
+          ></textarea>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary w-full justify-center">
+          Enviar mensaje
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <p
+          id="form-status"
+          class="text-sm text-center font-medium mt-4"
+          aria-live="polite"
+          role="status"
+          style="color: var(--color-primary); min-height: 1.25rem;"
+        ></p>
+
+      </form>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .cupo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .cupo-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  @media (min-width: 768px) {
+    .cupo-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+
+  .nombre-email-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .nombre-email-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nombre    = (document.getElementById('nombre')   as HTMLInputElement)?.value.trim();
+    const telefono  = (document.getElementById('telefono') as HTMLInputElement)?.value.trim();
+    const modalidad = (document.getElementById('modalidad') as HTMLSelectElement)?.value;
+    const mensaje   = (document.getElementById('mensaje')  as HTMLTextAreaElement)?.value.trim();
+
+    const modalidadTexto: Record<string, string> = {
+      'wall-unit':     'Wall Unit (hasta 4 personas)',
+      'pilates-studio':'Pilates Studio (2 personas)',
+      'personalizada': 'Clase personalizada (1 persona)',
+      'prueba':        'Clase de prueba y evaluación inicial',
+      'no-se':         'Todavía no sé, quiero más info',
+    };
+
+    const texto = [
+      `Hola! Me comunico desde la web de Origen Pilates.`,
+      ``,
+      `*Nombre:* ${nombre}`,
+      `*Teléfono:* ${telefono}`,
+      modalidad ? `*Modalidad:* ${modalidadTexto[modalidad] ?? modalidad}` : '',
+      mensaje   ? `*Mensaje:* ${mensaje}` : '',
+    ].filter(Boolean).join('\n');
+
+    const url = `https://wa.me/5492615438782?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+</script>

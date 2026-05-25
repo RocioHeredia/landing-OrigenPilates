@@ -1,0 +1,129 @@
+---
+---
+
+<footer
+  style="background: var(--color-on-surface);"
+  aria-label="Pie de página — Origen Pilates"
+>
+  <div class="container-xl" style="padding-top: 3.5rem; padding-bottom: 2rem;">
+    <div class="footer-grid" style="margin-bottom: 2rem;">
+
+      <!-- Marca -->
+      <div class="footer-brand">
+        <span class="font-bold tracking-wider uppercase" style="color: var(--color-white); font-family: 'Manrope', sans-serif; font-size: 1rem;">
+          Origen Pilates
+        </span>
+        <p class="text-sm leading-relaxed mt-4" style="color: rgba(253,250,245,0.45);">
+          Método Pilates Auténtico.<br />Mendoza, Argentina.
+        </p>
+      </div>
+
+      <!-- Navegación -->
+      <nav aria-label="Navegación del footer">
+        <p class="text-xs font-bold tracking-widest uppercase mb-4" style="color: rgba(253,250,245,0.35);">
+          Navegación
+        </p>
+        <ul class="space-y-3">
+          {[
+            { href: '#',   label: 'Inicio' },
+            { href: '/#filosofia',   label: 'Nosotros' },
+            { href: '/#modalidades', label: 'Clases' },
+            { href: '/#testimonios', label: 'Reseñas' },
+            { href: '/#horarios',    label: 'Horarios' },
+            { href: '/#cupo',        label: 'Cupo' },
+          ].map(link => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm transition-opacity hover:opacity-100"
+                style="color: rgba(253,250,245,0.55);"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Contacto -->
+      <div>
+        <p class="text-xs font-bold tracking-widest uppercase mb-4" style="color: rgba(253,250,245,0.35);">
+          Contacto
+        </p>
+        <ul class="space-y-3">
+          <li>
+            <a
+              href="https://wa.me/5492615438782"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm transition-opacity hover:opacity-100"
+              style="color: rgba(253,250,245,0.55);"
+              aria-label="WhatsApp Origen Pilates"
+            >
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/origenpilates.mza/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm transition-opacity hover:opacity-100"
+              style="color: rgba(253,250,245,0.55);"
+              aria-label="Instagram Origen Pilates"
+            >
+              Instagram
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Ubicación -->
+      <div>
+        <p class="text-xs font-bold tracking-widest uppercase mb-4" style="color: rgba(253,250,245,0.35);">
+          Ubicación
+        </p>
+        <p class="text-sm leading-relaxed" style="color: rgba(253,250,245,0.55);">
+          Suipacha 306, Mendoza<br />
+          Terraza Punto Sexta<br />
+          Olascoaga esquina Suipacha
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Línea full-width + copyright -->
+  <div style="border-top: 1px solid rgba(253,250,245,0.08); padding: 1.25rem 0; text-align: center;">
+    <p class="text-xs" style="color: rgba(253,250,245,0.3);">
+      © <span id="footer-year"></span> Origen Pilates. Todos los derechos reservados.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    grid-column: span 2;
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+    .footer-brand {
+      grid-column: span 1;
+      margin-left: -1rem;
+    }
+  }
+</style>
+
+<script>
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+</script>

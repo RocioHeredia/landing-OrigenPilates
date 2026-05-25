@@ -1,0 +1,203 @@
+---
+const base = import.meta.env.BASE_URL;
+const navLinks = [
+  { href: '#filosofia',   label: 'Nosotros' },
+  { href: '#modalidades', label: 'Clases' },
+  { href: '#testimonios', label: 'Reseñas' },
+  { href: '#cupo',    label: 'Cupo' },
+  { href: '#horarios', label: 'Horarios'},
+];
+---
+
+<header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="container-xl">
+    <nav class="flex items-center justify-between py-10">
+
+      <!-- Logo -->
+      <a href="/" aria-label="Origen Pilates — Inicio" class="flex items-center">
+        <img
+          src={base + '/assets/logo.png'}
+          alt="Origen Pilates"
+          width="80"
+          height="80"
+          class="logo-img object-contain"
+          style="width:80px;height:80px;"
+        />
+      </a>
+
+      <!-- Links desktop -->
+      <ul class="hidden md:flex items-center gap-8">
+        {navLinks.map(link => (
+          <li>
+            <a href={link.href} class="nav-link text-sm font-semibold tracking-wide transition-opacity hover:opacity-60">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Instagram desktop -->
+      <div class="hidden md:flex items-center gap-4">
+        <a
+          href="https://www.instagram.com/origenpilates.mza/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link text-sm font-semibold tracking-wide transition-opacity hover:opacity-60"
+          aria-label="Instagram Origen Pilates"
+        >
+          Instagram
+        </a>
+      </div>
+
+      <!-- Hamburger / X mobile -->
+      <button
+        id="menu-toggle"
+        class="md:hidden flex flex-col justify-center gap-1.5 p-2 rounded"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        style="width:40px; height:40px;"
+      >
+        <span class="menu-bar bar-top block w-6 h-0.5 rounded-full" style="transform-origin:center;"></span>
+        <span class="menu-bar bar-mid block w-6 h-0.5 rounded-full"></span>
+        <span class="menu-bar bar-bot block w-6 h-0.5 rounded-full" style="transform-origin:center;"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden"
+    style="background: #c8e6b8;"
+    aria-hidden="true"
+  >
+    <div id="mobile-menu-inner" style="padding: 0.25rem 1.5rem 1rem;">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class="nav-close-link"
+          style="display:block; text-align:center; padding:1rem 0; border-bottom:1px solid rgba(74,103,65,0.2); font-family:'Manrope',sans-serif; font-size:0.90rem; font-weight:500; letter-spacing:0.08em; color:var(--color-on-surface); text-decoration:none;"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="https://www.instagram.com/origenpilates.mza/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-close-link"
+        style="display:block; text-align:center; padding:1.75rem 0 0.5rem; font-family:'Manrope',sans-serif; font-size:0.95rem; font-weight:500; letter-spacing:0.08em; color:var(--color-on-surface); text-decoration:none;"
+        aria-label="Instagram Origen Pilates"
+      >
+        Instagram
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const nav    = document.getElementById('main-nav');
+  const toggle = document.getElementById('menu-toggle');
+  const menu   = document.getElementById('mobile-menu');
+  const inner  = document.getElementById('mobile-menu-inner');
+  const barTop = toggle?.querySelector('.bar-top') as HTMLElement | null;
+  const barMid = toggle?.querySelector('.bar-mid') as HTMLElement | null;
+  const barBot = toggle?.querySelector('.bar-bot') as HTMLElement | null;
+
+  window.addEventListener('scroll', () => {
+    nav?.classList.toggle('scrolled', window.scrollY > 80);
+  }, { passive: true });
+
+  toggle?.addEventListener('click', () => {
+    menu?.classList.contains('open') ? closeMenu() : openMenu();
+  });
+
+  function openMenu() {
+    if (!menu || !inner) return;
+    menu.classList.add('open');
+    menu.style.display = 'block';
+    menu.style.overflow = 'hidden';
+    menu.style.maxHeight = '0px';
+    menu.style.opacity = '0';
+    requestAnimationFrame(() => {
+      menu.style.transition = 'max-height 0.35s ease, opacity 0.25s ease';
+      menu.style.maxHeight = inner.scrollHeight + 'px';
+      menu.style.opacity = '1';
+    });
+    // Animar a X
+    if (barTop) { barTop.style.transform = 'translateY(8px) rotate(45deg)'; }
+    if (barMid) { barMid.style.opacity = '0'; barMid.style.transform = 'scaleX(0)'; }
+    if (barBot) { barBot.style.transform = 'translateY(-8px) rotate(-45deg)'; }
+    toggle?.setAttribute('aria-expanded', 'true');
+    toggle?.setAttribute('aria-label', 'Cerrar menú');
+    menu.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeMenu() {
+    if (!menu) return;
+    menu.style.transition = 'max-height 0.3s ease, opacity 0.2s ease';
+    menu.style.maxHeight = '0px';
+    menu.style.opacity = '0';
+    setTimeout(() => {
+      menu.classList.remove('open');
+      menu.style.display = '';
+    }, 300);
+    // Volver a hamburger
+    if (barTop) { barTop.style.transform = ''; }
+    if (barMid) { barMid.style.opacity = '1'; barMid.style.transform = ''; }
+    if (barBot) { barBot.style.transform = ''; }
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Abrir menú');
+    menu.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('.nav-close-link').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+</script>
+
+<style>
+  /* ---- Mobile menu oculto por defecto ---- */
+  #mobile-menu {
+    display: none;
+    max-height: 0;
+    overflow: hidden;
+  }
+
+  /* ---- Barras del hamburger ---- */
+  .menu-bar {
+    background-color: var(--color-on-surface);
+    transition: transform 0.3s ease, opacity 0.2s ease, background-color 0.3s ease;
+  }
+  #main-nav:not(.scrolled) .menu-bar {
+    background-color: #ffffff;
+  }
+
+  /* ---- Transparente (sobre hero oscuro) ---- */
+  #main-nav:not(.scrolled) .nav-link {
+    color: #ffffff;
+  }
+  #main-nav:not(.scrolled) .logo-img {
+    filter: invert(1);
+    mix-blend-mode: screen;
+  }
+
+  /* ---- Con scroll (fondo claro) ---- */
+  #main-nav.scrolled {
+    background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+    backdrop-filter: blur(var(--nav-blur));
+    -webkit-backdrop-filter: blur(var(--nav-blur));
+    border-bottom: 1px solid var(--color-surface-high);
+  }
+  #main-nav.scrolled .nav-link {
+    color: var(--color-on-surface);
+  }
+  #main-nav.scrolled .logo-img {
+    filter: none;
+    mix-blend-mode: multiply;
+  }
+
+  /* ---- Transiciones ---- */
+  .nav-link { transition: color 0.3s ease, opacity 0.2s ease; }
+  .logo-img { transition: filter 0.3s ease; }
+</style>

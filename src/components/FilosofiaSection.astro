@@ -1,0 +1,146 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<section
+  id="filosofia"
+  class="section-gap"
+  style="background: var(--color-surface); padding-top: 4rem; padding-bottom: 4rem; scroll-margin-top: 6rem;"
+  aria-labelledby="filosofia-titulo"
+>
+  <div class="container-xl">
+
+    <!-- Grid: texto + imagen -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-12 md:mb-16">
+
+      <!-- Texto -->
+      <div class="fade-in">
+        <p style="font-size:0.75rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--color-primary); margin-bottom:1.5rem;">
+          Nuestra filosofía
+        </p>
+
+        <h2 id="filosofia-titulo" class="heading-lg mb-8" style="color: var(--color-on-surface); line-height: 1.5;">
+          El método que no excluye, se adapta.
+        </h2>
+
+        <div class="space-y-5 body-lg" style="color: var(--color-on-surface-muted);">
+          <p>
+            <br/>
+            En Origen Pilates trabajamos con el método pilates tradicional, el que fue creado
+            para transformar el cuerpo desde adentro. Cada clase construye la movilidad, la fuerza
+            y la flexibilidad de la columna vertebral, albergando una conexión profunda entre
+            mente, cuerpo y espíritu.
+          </p>
+          <p>
+            <br />
+            Seguimos los principios de la contrología. Aunque incorporamos innovaciones en los
+            aparatos y seguimos perfeccionando nuestros conocimientos, respetamos siempre los
+            fundamentos del método.
+          </p>
+          <p>
+            <br />
+            En Origen entrenan personas de todas las edades, con objetivos distintos y cuerpos
+            diversos. El método clásico no excluye: se adapta.
+          </p>
+        </div>
+      </div>
+
+      <!-- Imagen principal -->
+      <div class="fade-in">
+        <div class="rounded-2xl overflow-hidden aspect-[3/4] max-w-sm mx-auto lg:max-w-none">
+          <img
+            src={base + '/assets/screenshot3.png'}
+            alt="Profesora corrigiendo a alumnas en el Reformer — Origen Pilates"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Pilares centrados entre grid y galería -->
+    <div class="fade-in" style="margin-top: 2.5rem; margin-bottom: 3rem;">
+      <div class="pilares-grid">
+        {[
+          { numero: '01', texto: 'Te vemos' },
+          { numero: '02', texto: 'Te corregimos' },
+          { numero: '03', texto: 'Te guiamos' },
+        ].map(pilar => (
+          <div class="pilar-item">
+            <span class="pilar-num">{pilar.numero}</span>
+            <span class="pilar-txt">{pilar.texto}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Galería de 3 fotos -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 fade-in">
+      <div class="rounded-xl overflow-hidden" style="aspect-ratio: 4/3;">
+        <img
+          src={base + '/assets/screenshot1.png'}
+          alt="Clase grupal Wall Unit — Origen Pilates Mendoza"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+        />
+      </div>
+      <div class="rounded-xl overflow-hidden" style="aspect-ratio: 4/3;">
+        <img
+          src={base + '/assets/screenshot2.png'}
+          alt="Clase con corrección personalizada — Origen Pilates"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+        />
+      </div>
+      <div class="rounded-xl overflow-hidden" style="aspect-ratio: 4/3;">
+        <img
+          src={base + '/assets/screenshot7.png'}
+          alt="Sala Pilates Studio con equipamiento clásico — Origen Pilates"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+        />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 32rem;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  .pilar-item { display: flex; flex-direction: column; align-items: center; }
+  .pilar-num {
+    display: block;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+    font-size: 0.7rem;
+  }
+  .pilar-txt {
+    display: block;
+    font-weight: 600;
+    color: var(--color-on-surface);
+    font-size: 0.85rem;
+  }
+
+  @media (min-width: 768px) {
+    .pilares-grid {
+      max-width: 48rem;
+      gap: 3rem;
+    }
+    .pilar-num { font-size: 0.9rem; }
+    .pilar-txt { font-size: 1.1rem; }
+  }
+</style>

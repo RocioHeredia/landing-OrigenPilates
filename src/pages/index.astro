@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FilosofiaSection from '../components/FilosofiaSection.astro';
+import ModalidadesSection from '../components/ModalidadesSection.astro';
+import TestimoniosSection from '../components/TestimoniosSection.astro';
+import HorariosSection from '../components/HorariosSection.astro';
+import CupoSection from '../components/CupoSection.astro';
+import FooterSection from '../components/FooterSection.astro';
+---
+
+<BaseLayout
+  title="Origen Pilates — Método Pilates Auténtico · Mendoza"
+  description="Estudio de pilates clásico en Mendoza. Clases reducidas con atención personalizada. Wall Unit, Pilates Studio y clases personalizadas. Te vemos, te corregimos, te guiamos."
+>
+  <Nav />
+
+  <main>
+    <HeroSection />
+    <FilosofiaSection />
+    <ModalidadesSection />
+    <TestimoniosSection />
+    <CupoSection />
+    <HorariosSection />
+  </main>
+
+  <FooterSection />
+</BaseLayout>
+
+<script>
+  import('../scripts/scroll-animations');
+</script>
